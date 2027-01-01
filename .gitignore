@@ -1,0 +1,17 @@
+node_modules
+dist
+out
+.DS_Store
+.env*
+*.local
+# Never commit anyone's photos, music or videos.
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.webp
+*.m4a
+*.mp3
+*.wav
+*.mp4
+*.mov

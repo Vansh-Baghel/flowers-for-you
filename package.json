@@ -1,0 +1,19 @@
+{
+  "name": "planted-for-you",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A portrait planted in lilies, drawn live in the browser.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "sample": "node tools/sample-portrait.js",
+    "video": "ffmpeg -y -framerate 30 -i out/frames/f%04d.jpg -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart out/garden.mp4"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
