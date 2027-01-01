@@ -102,6 +102,8 @@ const lilyMaterial = new THREE.ShaderMaterial({
       vec2 inkUv = vec2(0.5 - vUv.x * 0.5, 1.0 - t);
       if (vTurn > 0.5) inkUv = 1.0 - inkUv;
       if (gl_FrontFacing) inkUv.x = 1.0 - inkUv.x;
+      // Portrait flowers are small, so their words are twice the size, or no one could get close enough to read them.
+      if (vMosaic > 0.5) inkUv *= 0.5;
       // Far away a petal is solid colour; the gaps between its words open as you approach.
       float footprint = max(length(dFdx(inkUv)), length(dFdy(inkUv))) * 2048.0;
       float near = 1.0 - smoothstep(2.3, 6.9, footprint);
@@ -227,7 +229,9 @@ for (let x = -8.6; x < 8.6; x += 0.23) for (let z = -9.3; z < 12.2; z += 0.23) {
   const px = x + (R() - 0.5) * 0.2, pz = z + (R() - 0.5) * 0.2;
   if ((px / 8.5) ** 2 + ((pz - 1.4) / 10.6) ** 2 > 1 || taken.has(`${Math.round(px * 5)},${Math.round(pz * 5)}`)) continue;
   const words = Math.abs(pz - inscriptionZ) < 1.25;
-  bedding.push({ x: px, z: pz, h: 0.1 + R() * 0.06, s: 0.2 + R() * 0.06, c: pick(words ? ROSE : PINK) });
+  // Smaller beside the portrait, so they never lie across its edge.
+  const edge = [-1, 0, 1].some((i) => [-1, 0, 1].some((j) => taken.has(`${Math.round(px * 5) + i},${Math.round(pz * 5) + j}`)));
+  bedding.push({ x: px, z: pz, h: 0.1 + R() * 0.06, s: (0.2 + R() * 0.06) * (edge ? 0.6 : 1), c: pick(words ? ROSE : PINK) });
 }
 // The garden itself: dense around the portrait, and running on towards the horizon.
 const reachOut = coarse ? 62 : 88;
@@ -571,7 +575,7 @@ function draw(rig, clock, t) {
   camera.near = Math.min(0.5, D * 0.05);
   camera.updateProjectionMatrix();
   U.time.value = clock;
-  // Broad waves from above; calm up close, so a petal stays in view while it is read it.
+  // Broad waves from above; calm up close, so a petal stays in view while it is being read.
   U.breeze.value = (Math.min(1, Math.max(0.04, D / 7)) + 1.1 * smooth(9, 24, D)) * (gentle.matches ? 0.35 : 1);
   U.snug.value = 0.62 + 0.38 * smooth(0.9, 4.5, D);
   U.closeUp.value = 1 - smooth(0.9, 2.6, D);

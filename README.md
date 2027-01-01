@@ -1,35 +1,39 @@
 # Planted for You
 
-A portrait planted in tens of thousands of lilies, drawn live in the browser with Three.js.
+Turn a photo into a garden of lilies, with a name written on every petal.
 
-The page opens in the dark with three short messages. Then it turns bright, and a short film begins inside a single lily whose petals are made of tiny words. It pulls back across a sunny garden until the flowers form a picture. After that, the visitor can explore.
+![The garden opening, then zooming in to the names on the petals](docs/demo.gif)
 
-## Run it
+## Try it
+
+1. Install [Node.js](https://nodejs.org) (choose the LTS version).
+2. On this page, click **Code**, then **Download ZIP**, and unzip it.
+3. Open Terminal (Mac) or Command Prompt (Windows). Type `cd` and a space, drag the unzipped folder in, and press Enter.
+4. Run these, one at a time:
 
 ```
 npm install
 npm run dev
 ```
 
+The garden opens in your browser. Keep the terminal window open while you use it.
+
 ## Make it yours
 
-Edit `src/config.js` to change the title, link description, opening messages, petal words, inscription, closing line and music.
+- **Photo:** with the garden running, open [localhost:5173/photo.html](http://localhost:5173/photo.html). Choose a photo, line up the face and press **Plant it**. Your garden opens with the new portrait.
+- **Names and messages:** open `src/config.js` in any text editor, change the words inside the quotes and save.
+- **Music (optional):** no song is included. Put yours in the `public` folder, then change the `song` line in `src/config.js` to `song: { name: 'my-song.mp3', from: 0 },`.
 
-The sample picture is a generated heart. `npm run sample` rebuilds it. Turning a photo into a portrait in the browser is planned and not included yet.
+## Share it
 
-No music is included, and the garden is silent without it. Only add music you have the right to use.
+Run `npm run build`, then drag the new `dist` folder onto [Netlify Drop](https://app.netlify.com/drop) to get a link.
 
-## Controls
+Anyone with the link can see the portrait and download the song, so only use photos and music you have permission to share.
 
-- Scroll or pinch to zoom. Zooming back out returns to the whole picture.
-- Drag to move. Twist two fingers, or right-drag, to turn.
-- Arrow keys move, + and - zoom, Escape returns to the picture, and R replays the film.
-- Visitors who prefer reduced motion get a shorter, gentler opening.
+## Look around
 
-## Export a video
+Scroll or pinch to zoom, and drag to move. Press Escape to go back to the portrait, or R to replay.
 
-With the dev server running, open `/?export` and wait for the tab title to say "export done". Then run `npm run video`, which needs ffmpeg. The video is silent.
+## Licence
 
-## Privacy
-
-Photos, music and video files are ignored by Git. A `portrait.json` made from a photo is still a recognisable picture of that person, so don't commit one without their permission.
+The code is under the [MIT licence](LICENSE). It doesn't cover the sample portrait or any music. This is an unofficial example, not endorsed by anyone shown or named in it. Run `npm run sample` to replace the portrait with a heart.
